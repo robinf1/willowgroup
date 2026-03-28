@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Grupo Empresarial Willow Oxapampa S.A.C</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box;}
+  :root{
+    --green-dark:#1E3D1A;
+    --green-mid:#2D5A27;
+    --green-light:#3D7A35;
+    --gold:#C8A84B;
+    --gold-light:#E2C97E;
+    --cream:#F7F3E9;
+    --cream-dark:#EDE7D4;
+    --white:#FFFFFF;
+  }
+  html{scroll-behavior:smooth;}
+  body{font-family:'Georgia',serif;background:var(--cream);color:var(--green-dark);}
+
+  /* LANG TOGGLE */
+  .lang-toggle{display:flex;gap:0;position:absolute;right:0;top:50%;transform:translateY(-50%);}
+  .lang-btn{background:transparent;border:1px solid rgba(200,168,75,0.4);color:rgba(247,243,233,0.6);font-family:'Arial',sans-serif;font-size:11px;letter-spacing:1px;padding:5px 11px;cursor:pointer;transition:all 0.2s;}
+  .lang-btn.active{background:var(--gold);color:var(--green-dark);border-color:var(--gold);}
+  .lang-btn:first-child{border-radius:2px 0 0 2px;}
+  .lang-btn:last-child{border-radius:0 2px 2px 0;border-left:none;}
+
+  /* NAV */
+  nav{position:fixed;top:0;width:100%;background:rgba(30,61,26,0.97);z-index:100;padding:0 5%;}
+  .nav-inner{display:flex;align-items:center;justify-content:space-between;height:72px;position:relative;}
+  .nav-logo{display:flex;align-items:center;gap:12px;}
+  .nav-logo img{height:52px;width:auto;object-fit:contain;}
+  .nav-links{display:flex;gap:28px;list-style:none;margin-right:120px;}
+  .nav-links a{color:var(--cream);text-decoration:none;font-family:'Arial',sans-serif;font-size:12px;letter-spacing:1px;text-transform:uppercase;transition:color 0.2s;}
+  .nav-links a:hover{color:var(--gold);}
+
+  /* HERO */
+  .hero{min-height:100vh;background:linear-gradient(160deg,var(--green-dark) 0%,var(--green-mid) 55%,var(--green-light) 100%);display:flex;align-items:center;justify-content:center;text-align:center;padding:100px 5% 70px;position:relative;overflow:hidden;}
+  .hero-bg-pattern{position:absolute;inset:0;opacity:0.04;background-image:repeating-linear-gradient(45deg,var(--gold) 0,var(--gold) 1px,transparent 0,transparent 50%);background-size:22px 22px;}
+  .hero-content{position:relative;z-index:2;max-width:820px;}
+  .hero-logo{height:140px;width:auto;margin:0 auto 32px;display:block;filter:drop-shadow(0 4px 24px rgba(0,0,0,0.35));}
+  .hero-badge{display:inline-block;border:1px solid var(--gold);color:var(--gold);font-family:'Arial',sans-serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;padding:6px 20px;margin-bottom:26px;}
+  .hero h1{font-size:clamp(2rem,5vw,3.5rem);color:var(--white);line-height:1.15;margin-bottom:14px;font-weight:normal;}
+  .hero h1 span{color:var(--gold);}
+  .hero-sub{font-family:'Arial',sans-serif;font-size:13px;color:rgba(247,243,233,0.65);letter-spacing:2.5px;text-transform:uppercase;margin-bottom:22px;}
+  .hero-desc{font-size:17px;color:rgba(247,243,233,0.85);line-height:1.85;max-width:580px;margin:0 auto 42px;}
+  .hero-btns{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;}
+  .btn-primary{display:inline-block;background:var(--gold);color:var(--green-dark);font-family:'Arial',sans-serif;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:14px 36px;text-decoration:none;transition:background 0.2s;cursor:pointer;border:none;}
+  .btn-primary:hover{background:var(--gold-light);}
+  .btn-outline{display:inline-block;border:1px solid var(--gold);color:var(--gold);font-family:'Arial',sans-serif;font-size:12px;letter-spacing:2px;text-transform:uppercase;padding:13px 36px;text-decoration:none;transition:all 0.2s;cursor:pointer;background:transparent;}
+  .btn-outline:hover{background:var(--gold);color:var(--green-dark);}
+  .hero-scroll{position:absolute;bottom:30px;left:50%;transform:translateX(-50%);color:var(--gold);font-family:'Arial',sans-serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;display:flex;flex-direction:column;align-items:center;gap:8px;}
+  .scroll-line{width:1px;height:38px;background:var(--gold);opacity:0.5;}
+
+  /* SECTIONS */
+  section{padding:90px 5%;}
+  .section-label{font-family:'Arial',sans-serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin-bottom:14px;}
+  .section-title{font-size:clamp(1.6rem,3.5vw,2.5rem);color:var(--green-dark);line-height:1.25;margin-bottom:18px;font-weight:normal;}
+  .divider{width:50px;height:2px;background:var(--gold);margin-bottom:28px;}
+
+  /* ABOUT */
+  .about,.crops,.mission,.contact{scroll-margin-top:72px;}
+  .about{background:var(--white);}
+  .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:center;max-width:1100px;margin:0 auto;}
+  .about-visual{background:var(--green-dark);aspect-ratio:4/3;display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden;}
+  .about-visual img{width:65%;height:auto;object-fit:contain;filter:brightness(0) invert(1) opacity(0.15);position:absolute;}
+  .about-visual-content{position:relative;z-index:2;text-align:center;padding:32px;}
+  .about-tagline{color:var(--gold);font-size:1.3rem;line-height:1.6;font-style:italic;margin-bottom:18px;}
+  .about-founded{font-family:'Arial',sans-serif;font-size:11px;letter-spacing:3px;text-transform:uppercase;color:rgba(200,168,75,0.5);}
+  .about-stats{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:32px;}
+  .stat-box{border-left:3px solid var(--gold);padding:10px 16px;}
+  .stat-num{font-size:1.9rem;color:var(--green-mid);font-weight:normal;}
+  .stat-label{font-family:'Arial',sans-serif;font-size:11px;color:#888;letter-spacing:1px;text-transform:uppercase;margin-top:2px;}
+  .about-text p{font-size:16px;color:#444;line-height:1.9;margin-bottom:16px;}
+
+  /* CROPS */
+  .crops{background:var(--cream);}
+  .crops-header{text-align:center;max-width:600px;margin:0 auto 52px;}
+  .crops-header .divider{margin:0 auto 28px;}
+  .crops-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;max-width:1000px;margin:0 auto;}
+  .crop-card{background:var(--white);text-align:center;padding:48px 28px 36px;border-top:3px solid var(--gold);transition:transform 0.2s;}
+  .crop-card:hover{transform:translateY(-5px);}
+  .crop-emoji{font-size:52px;display:block;margin-bottom:20px;}
+  .crop-card h3{font-size:1.25rem;color:var(--green-dark);margin-bottom:12px;font-weight:normal;letter-spacing:1px;}
+  .crop-card p{font-family:'Arial',sans-serif;font-size:14px;color:#555;line-height:1.75;}
+  .crop-badge{display:inline-block;background:var(--green-dark);color:var(--gold);font-family:'Arial',sans-serif;font-size:10px;letter-spacing:2px;text-transform:uppercase;padding:4px 14px;margin-bottom:16px;}
+
+  /* MISSION */
+  .mission{background:var(--green-dark);text-align:center;padding:90px 5%;}
+  .mission-inner{max-width:720px;margin:0 auto;}
+  .mission .section-label{color:var(--gold-light);}
+  .mission blockquote{font-size:clamp(1.2rem,3vw,1.75rem);color:var(--white);line-height:1.7;font-style:italic;margin:0 0 28px;}
+  .mission blockquote span{color:var(--gold);}
+  .mission-divider{width:50px;height:1px;background:var(--gold);margin:0 auto 28px;opacity:0.5;}
+  .mission-sub{font-family:'Arial',sans-serif;font-size:13px;color:rgba(247,243,233,0.55);letter-spacing:2px;text-transform:uppercase;}
+
+  /* CONTACT */
+  .contact{background:var(--white);}
+  .contact-inner{max-width:960px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:64px;align-items:start;}
+  .contact-desc{font-family:'Arial',sans-serif;font-size:15px;color:#555;line-height:1.8;margin-bottom:28px;}
+  .contact-info{display:flex;flex-direction:column;gap:16px;}
+  .contact-row{display:flex;align-items:flex-start;gap:14px;font-family:'Arial',sans-serif;font-size:14px;color:#444;line-height:1.5;}
+  .contact-dot{width:8px;height:8px;background:var(--gold);flex-shrink:0;margin-top:5px;}
+  .contact-form{display:flex;flex-direction:column;gap:14px;}
+  .contact-form input,.contact-form textarea{background:var(--cream);border:1px solid rgba(45,90,39,0.2);color:var(--green-dark);font-family:'Arial',sans-serif;font-size:14px;padding:13px 16px;outline:none;transition:border-color 0.2s;}
+  .contact-form input:focus,.contact-form textarea:focus{border-color:var(--gold);}
+  .contact-form textarea{height:120px;resize:none;}
+  .contact-form button{background:var(--green-dark);color:var(--gold);border:none;font-family:'Arial',sans-serif;font-size:12px;font-weight:700;letter-spacing:2px;text-transform:uppercase;padding:15px;cursor:pointer;transition:background 0.2s;}
+  .contact-form button:hover{background:var(--green-mid);}
+
+  /* FOOTER */
+  footer{background:var(--green-dark);border-top:1px solid rgba(200,168,75,0.15);padding:32px 5%;text-align:center;}
+  .footer-logo{height:48px;width:auto;margin:0 auto 16px;display:block;opacity:0.7;}
+  footer p{font-family:'Arial',sans-serif;font-size:12px;color:rgba(247,243,233,0.35);letter-spacing:1px;}
+  footer span{color:var(--gold);opacity:0.7;}
+
+  @media(max-width:768px){
+    .about-grid,.contact-inner,.crops-grid{grid-template-columns:1fr;}
+    .nav-links{display:none;}
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <div class="nav-logo">
+      <img src="https://i.gyazo.com/fb7a93ab4a0644c01286f87b317deb1e.png" class="logo-img" id="nav-logo-img" alt="Willow Oxapampa Logo" style="height:52px;width:auto;object-fit:contain;"/>
+    </div>
+    <ul class="nav-links">
+      <li><a href="#about" data-en="About" data-es="Nosotros">About</a></li>
+      <li><a href="#crops" data-en="Our Crops" data-es="Cultivos">Our Crops</a></li>
+      <li><a href="#mission" data-en="Mission" data-es="Misión">Mission</a></li>
+      <li><a href="#contact" data-en="Contact" data-es="Contacto">Contact</a></li>
+    </ul>
+    <div class="lang-toggle" style="position:absolute;right:0;top:50%;transform:translateY(-50%);">
+      <button class="lang-btn active" onclick="setLang('en')">EN</button>
+      <button class="lang-btn" onclick="setLang('es')">ES</button>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-pattern"></div>
+  <div class="hero-content">
+    <img class="hero-logo logo-img" src="https://i.gyazo.com/fb7a93ab4a0644c01286f87b317deb1e.png" alt="Grupo Empresarial Willow Oxapampa"/>
+    <div class="hero-badge" data-en="Established 2024 · Oxapampa, Perú" data-es="Fundada 2024 · Oxapampa, Perú">Established 2024 · Oxapampa, Perú</div>
+    <h1 data-en="<span>Natural.</span> Organic.<br>From Our Land to You." data-es="<span>Natural.</span> Orgánico.<br>De Nuestra Tierra a Ti."><span>Natural.</span> Organic.<br>From Our Land to You.</h1>
+    <p class="hero-sub" data-en="Avocado · Honey · Coffee · Oxapampa, Pasco, Peru" data-es="Palta · Miel · Café · Oxapampa, Pasco, Perú">Avocado · Honey · Coffee · Oxapampa, Pasco, Peru</p>
+    <p class="hero-desc" data-en="We cultivate natural organic crops to enrich lives and promote a healthier lifestyle — rooted in the rich land of Oxapampa, shared with the world." data-es="Cultivamos productos orgánicos naturales para enriquecer vidas y promover un estilo de vida más saludable, desde la tierra fértil de Oxapampa al mundo.">We cultivate natural organic crops to enrich lives and promote a healthier lifestyle — rooted in the rich land of Oxapampa, shared with the world.</p>
+    <div class="hero-btns">
+      <a href="#crops" class="btn-primary" data-en="Discover Our Crops" data-es="Nuestros Cultivos">Discover Our Crops</a>
+      <a href="#contact" class="btn-outline" data-en="Get in Touch" data-es="Contáctanos">Get in Touch</a>
+    </div>
+  </div>
+  <div class="hero-scroll">
+    <div class="scroll-line"></div>
+    <span data-en="Explore" data-es="Explorar">Explore</span>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-grid">
+    <div class="about-visual">
+      <div class="about-visual-content">
+        <p class="about-tagline" data-en='"Rooted in the earth,<br>grown with purpose."' data-es='"Arraigados en la tierra,<br>cultivados con propósito."'>"Rooted in the earth,<br>grown with purpose."</p>
+        <div class="about-founded" data-en="Founded · 2024 · Oxapampa" data-es="Fundada · 2024 · Oxapampa">Founded · 2024 · Oxapampa</div>
+      </div>
+    </div>
+    <div class="about-text">
+      <p class="section-label" data-en="Who We Are" data-es="Quiénes Somos">Who We Are</p>
+      <h2 class="section-title" data-en="A New Vision for<br>Organic Agriculture" data-es="Una Nueva Visión para<br>la Agricultura Orgánica">A New Vision for<br>Organic Agriculture</h2>
+      <div class="divider"></div>
+      <p data-en="Grupo Empresarial Willow Oxapampa S.A.C. was founded in 2024 with a clear purpose: to cultivate natural, organic crops in one of Peru's most biodiverse regions — Oxapampa, Pasco." data-es="Grupo Empresarial Willow Oxapampa S.A.C. fue fundada en 2024 con un propósito claro: cultivar productos orgánicos naturales en una de las regiones más biodiversas del Perú — Oxapampa, Pasco.">Grupo Empresarial Willow Oxapampa S.A.C. was founded in 2024 with a clear purpose: to cultivate natural, organic crops in one of Peru's most biodiverse regions — Oxapampa, Pasco.</p>
+      <p data-en="We believe that what we grow shapes how we live. By focusing on avocado, honey, and coffee — three crops deeply connected to health and nature — we aim to enrich the daily lives of people around the world." data-es="Creemos que lo que cultivamos define cómo vivimos. Al enfocarnos en palta, miel y café — tres cultivos profundamente ligados a la salud y la naturaleza — buscamos enriquecer la vida cotidiana de personas en todo el mundo.">We believe that what we grow shapes how we live. By focusing on avocado, honey, and coffee — three crops deeply connected to health and nature — we aim to enrich the daily lives of people around the world.</p>
+      <div class="about-stats">
+        <div class="stat-box">
+          <div class="stat-num">2024</div>
+          <div class="stat-label" data-en="Year Founded" data-es="Año de Fundación">Year Founded</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">3</div>
+          <div class="stat-label" data-en="Main Organic Crops" data-es="Cultivos Principales">Main Organic Crops</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">100%</div>
+          <div class="stat-label" data-en="Natural & Organic" data-es="Natural y Orgánico">Natural & Organic</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-num">1</div>
+          <div class="stat-label" data-en="Oxapampa, Pasco, Perú" data-es="Oxapampa, Pasco, Perú">Oxapampa, Pasco, Perú</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CROPS -->
+<section class="crops" id="crops">
+  <div class="crops-header">
+    <p class="section-label" data-en="What We Grow" data-es="Lo Que Cultivamos">What We Grow</p>
+    <h2 class="section-title" data-en="Our Three Core Crops" data-es="Nuestros Tres Cultivos Principales">Our Three Core Crops</h2>
+    <div class="divider"></div>
+    <p style="font-family:'Arial',sans-serif;font-size:15px;color:#555;line-height:1.8;" data-en="Each crop is grown organically in the fertile highlands of Oxapampa, selected for their nutritional value and connection to a healthier lifestyle." data-es="Cada cultivo crece de forma orgánica en las fértiles tierras altas de Oxapampa, elegidos por su valor nutricional y conexión con un estilo de vida más saludable.">Each crop is grown organically in the fertile highlands of Oxapampa, selected for their nutritional value and connection to a healthier lifestyle.</p>
+  </div>
+  <div class="crops-grid">
+    <div class="crop-card">
+      <span class="crop-emoji">🥑</span>
+      <div class="crop-badge" data-en="Flagship Crop" data-es="Cultivo Estrella">Flagship Crop</div>
+      <h3 data-en="Avocado" data-es="Palta">Avocado</h3>
+      <p data-en="Grown in Oxapampa's ideal climate, our avocados are rich in healthy fats, vitamins, and flavor — a superfood straight from the Peruvian highlands." data-es="Cultivados en el clima ideal de Oxapampa, nuestras paltas son ricas en grasas saludables, vitaminas y sabor — un superalimento directo de las tierras altas peruanas.">Grown in Oxapampa's ideal climate, our avocados are rich in healthy fats, vitamins, and flavor — a superfood straight from the Peruvian highlands.</p>
+    </div>
+    <div class="crop-card">
+      <span class="crop-emoji">🍯</span>
+      <div class="crop-badge" data-en="Pure & Raw" data-es="Pura y Natural">Pure & Raw</div>
+      <h3 data-en="Honey" data-es="Miel">Honey</h3>
+      <p data-en="Our bees thrive amid Oxapampa's extraordinary biodiversity. The result is pure, raw honey with exceptional flavor and natural health benefits." data-es="Nuestras abejas prosperan en la extraordinaria biodiversidad de Oxapampa. El resultado es miel pura y natural con sabor excepcional y beneficios para la salud.">Our bees thrive amid Oxapampa's extraordinary biodiversity. The result is pure, raw honey with exceptional flavor and natural health benefits.</p>
+    </div>
+    <div class="crop-card">
+      <span class="crop-emoji">☕</span>
+      <div class="crop-badge" data-en="High Altitude" data-es="Alta Altitud">High Altitude</div>
+      <h3 data-en="Coffee" data-es="Café">Coffee</h3>
+      <p data-en="Cultivated at altitude in Oxapampa's cloud forest, our coffee beans develop a complex, smooth profile that reflects the purity of their natural origin." data-es="Cultivado en las alturas del bosque nuboso de Oxapampa, nuestros granos de café desarrollan un perfil complejo y suave que refleja la pureza de su origen natural.">Cultivated at altitude in Oxapampa's cloud forest, our coffee beans develop a complex, smooth profile that reflects the purity of their natural origin.</p>
+    </div>
+  </div>
+</section>
+
+<!-- MISSION -->
+<section class="mission" id="mission">
+  <div class="mission-inner">
+    <p class="section-label" data-en="Our Purpose" data-es="Nuestro Propósito">Our Purpose</p>
+    <div class="mission-divider"></div>
+    <blockquote data-en='"Our mission is the cultivation of <span>natural organic crops</span> to enrich and provide everyone a <span>healthier lifestyle.</span>"' data-es='"Nuestra misión es el cultivo de <span>productos orgánicos naturales</span> para enriquecer y brindar a todos un <span>estilo de vida más saludable.</span>"'>"Our mission is the cultivation of <span>natural organic crops</span> to enrich and provide everyone a <span>healthier lifestyle.</span>"</blockquote>
+    <div class="mission-divider"></div>
+    <p class="mission-sub" data-en="Grupo Empresarial Willow Oxapampa S.A.C. · Oxapampa, Pasco, Perú" data-es="Grupo Empresarial Willow Oxapampa S.A.C. · Oxapampa, Pasco, Perú">Grupo Empresarial Willow Oxapampa S.A.C. · Oxapampa, Pasco, Perú</p>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <div>
+      <p class="section-label" data-en="Get in Touch" data-es="Contáctenos">Get in Touch</p>
+      <h2 class="section-title" data-en="Contact Us" data-es="Contáctenos">Contact Us</h2>
+      <div class="divider"></div>
+      <p class="contact-desc" data-en="Interested in our products or want to learn more about Willow Oxapampa? We'd love to hear from you." data-es="¿Le interesan nuestros productos o desea saber más sobre Willow Oxapampa? Nos encantaría escucharle.">Interested in our products or want to learn more about Willow Oxapampa? We'd love to hear from you.</p>
+      <div class="contact-info">
+        <div class="contact-row"><div class="contact-dot"></div><span data-en="Oxapampa, Pasco, Peru" data-es="Oxapampa, Pasco, Perú">Oxapampa, Pasco, Peru</span></div>
+        <div class="contact-row"><div class="contact-dot"></div><span>info@willowoxapampa.com</span></div>
+        <div class="contact-row"><div class="contact-dot"></div><span data-en="Monday – Friday, 8am – 6pm (PET)" data-es="Lunes a Viernes, 8am – 6pm (PET)">Monday – Friday, 8am – 6pm (PET)</span></div>
+      </div>
+    </div>
+    <div class="contact-form">
+      <input type="text" data-placeholder-en="Full name" data-placeholder-es="Nombre completo" placeholder="Full name"/>
+      <input type="email" data-placeholder-en="Email address" data-placeholder-es="Correo electrónico" placeholder="Email address"/>
+      <input type="text" data-placeholder-en="Subject" data-placeholder-es="Asunto" placeholder="Subject"/>
+      <textarea data-placeholder-en="Your message..." data-placeholder-es="Su mensaje..." placeholder="Your message..."></textarea>
+      <button type="button" data-en="Send Message" data-es="Enviar Mensaje">Send Message</button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <img class="footer-logo logo-img" src="https://i.gyazo.com/fb7a93ab4a0644c01286f87b317deb1e.png" alt="Willow Oxapampa"/>
+  <p>© 2025 <span>Grupo Empresarial Willow Oxapampa S.A.C.</span> <span data-en="— All rights reserved." data-es="— Todos los derechos reservados.">— All rights reserved.</span></p>
+</footer>
+
+<script>
+// SMOOTH SCROLL
+document.querySelectorAll('a[href^="#"]').forEach(link => {
+  link.addEventListener('click', function(e) {
+    const target = document.querySelector(this.getAttribute('href'));
+    if (target) {
+      e.preventDefault();
+      target.scrollIntoView({ behavior: 'smooth' });
+    }
+  });
+});
+
+// LANGUAGE SYSTEM
+let currentLang = 'en';
+
+function setLang(lang) {
+  currentLang = lang;
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.lang-btn').forEach(b => { if(b.textContent === lang.toUpperCase()) b.classList.add('active'); });
+
+  document.querySelectorAll('[data-en]').forEach(el => {
+    const val = el.getAttribute(`data-${lang}`);
+    if(val) el.innerHTML = val;
+  });
+  document.querySelectorAll('[data-placeholder-en]').forEach(el => {
+    const val = el.getAttribute(`data-placeholder-${lang}`);
+    if(val) el.placeholder = val;
+  });
+}
+</script>
+</body>
+</html>
